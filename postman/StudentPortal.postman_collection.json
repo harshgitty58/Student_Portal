@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Student Portal API",
+    "_postman_id": "student-portal-collection-v1",
+    "description": "Complete REST API collection for the Student Portal application. Use the 'Login' request first to get a JWT token, which is automatically set in the collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api", "type": "string" },
+    { "key": "token",   "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@portal.com\",\n  \"password\": \"admin123\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript",
+            "exec": ["const r = pm.response.json();", "if (r.data && r.data.token) { pm.collectionVariables.set('token', r.data.token); }"]
+          }}]
+        },
+        {
+          "name": "Login (Student)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"harsh@portal.com\",\n  \"password\": \"student123\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript",
+            "exec": ["const r = pm.response.json();", "if (r.data && r.data.token) { pm.collectionVariables.set('token', r.data.token); }"]
+          }}]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"STUDENT\",\n  \"rollNumber\": \"TEST001\",\n  \"department\": \"Computer Science\",\n  \"year\": 1,\n  \"semester\": 1,\n  \"gender\": \"Male\",\n  \"phone\": \"9876543210\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Get Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "url": "{{baseUrl}}/users/me" } },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/users/me",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\",\n  \"address\": \"123 Main Street\"\n}" }
+          }
+        },
+        { "name": "Get All Users (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/users/all" } }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        { "name": "Get My Student Profile", "request": { "method": "GET", "url": "{{baseUrl}}/students/me" } },
+        { "name": "Get All Students (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+        { "name": "Get Student by ID (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/students/1" } },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/students/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"department\": \"Computer Science\",\n  \"year\": 3,\n  \"semester\": 6\n}" }
+          }
+        },
+        { "name": "Delete Student (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/5" } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "Get All Courses", "request": { "method": "GET", "url": "{{baseUrl}}/courses" } },
+        { "name": "Get Course by ID", "request": { "method": "GET", "url": "{{baseUrl}}/courses/1" } },
+        {
+          "name": "Create Course (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/courses",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"CS501\",\n  \"name\": \"Artificial Intelligence\",\n  \"credits\": 4,\n  \"department\": \"Computer Science\",\n  \"instructor\": \"Dr. AI Expert\",\n  \"description\": \"Introduction to AI and Machine Learning\",\n  \"maxStudents\": 60,\n  \"semester\": \"Sem 7\"\n}" }
+          }
+        },
+        {
+          "name": "Update Course (Admin)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/courses/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"instructor\": \"Dr. Updated Professor\",\n  \"maxStudents\": 70\n}" }
+          }
+        },
+        { "name": "Delete Course (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/courses/10" } }
+      ]
+    },
+    {
+      "name": "Enrollments",
+      "item": [
+        { "name": "Get My Enrollments", "request": { "method": "GET", "url": "{{baseUrl}}/enrollments/my" } },
+        { "name": "Get All Enrollments (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/enrollments" } },
+        { "name": "Get Course Enrollments", "request": { "method": "GET", "url": "{{baseUrl}}/enrollments/course/1" } },
+        {
+          "name": "Enroll in Course",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/enrollments",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": 6\n}" }
+          }
+        },
+        { "name": "Drop Course", "request": { "method": "DELETE", "url": "{{baseUrl}}/enrollments/1" } }
+      ]
+    },
+    {
+      "name": "Grades",
+      "item": [
+        { "name": "Get My Grades", "request": { "method": "GET", "url": "{{baseUrl}}/grades/my" } },
+        { "name": "Get My Grades by Semester", "request": { "method": "GET", "url": "{{baseUrl}}/grades/my?semester=Sem 5" } },
+        { "name": "Get All Grades (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/grades" } },
+        { "name": "Get Student Grades (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/grades/student/1" } },
+        {
+          "name": "Add / Update Grade (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/grades",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"marks\": 88.5,\n  \"semester\": \"Sem 5\",\n  \"internalMarks\": 35,\n  \"externalMarks\": 53.5\n}" }
+          }
+        },
+        { "name": "Delete Grade (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/grades/1" } }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        { "name": "Get My Attendance", "request": { "method": "GET", "url": "{{baseUrl}}/attendance/my" } },
+        { "name": "Get My Attendance Summary", "request": { "method": "GET", "url": "{{baseUrl}}/attendance/my/summary" } },
+        { "name": "Get Student Attendance (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/attendance/student/1" } },
+        { "name": "Get Student Summary (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/attendance/student/1/summary" } },
+        {
+          "name": "Mark Attendance (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/attendance",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"date\": \"2026-08-14\",\n  \"status\": \"PRESENT\"\n}" }
+          }
+        },
+        {
+          "name": "Update Attendance (Admin)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/attendance/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"EXCUSED\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        { "name": "Get Announcements (Student)", "request": { "method": "GET", "url": "{{baseUrl}}/announcements" } },
+        { "name": "Get All Announcements (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/announcements?all=true" } },
+        {
+          "name": "Create Announcement (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/announcements",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Test Announcement\",\n  \"content\": \"This is a test announcement for all students.\",\n  \"targetRole\": \"STUDENT\",\n  \"pinned\": false\n}" }
+          }
+        },
+        {
+          "name": "Update Announcement (Admin)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/announcements/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Title\",\n  \"pinned\": true\n}" }
+          }
+        },
+        { "name": "Delete Announcement (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/announcements/1" } }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        { "name": "Get My Assignments (Student)", "request": { "method": "GET", "url": "{{baseUrl}}/assignments/my" } },
+        { "name": "Get All Assignments (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/assignments" } },
+        {
+          "name": "Create Assignment (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/assignments",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": 1,\n  \"title\": \"Assignment: Linked Lists\",\n  \"description\": \"Implement a doubly linked list with all standard operations.\",\n  \"dueDate\": \"2026-08-25\",\n  \"maxMarks\": 50\n}" }
+          }
+        },
+        {
+          "name": "Submit Assignment (Student)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/assignments/1/submit",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fileUrl\": \"https://drive.google.com/file/d/example\",\n  \"notes\": \"Implemented using Java with full test coverage.\"\n}" }
+          }
+        },
+        { "name": "Get Submissions (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/assignments/1/submissions" } },
+        {
+          "name": "Grade Submission (Admin)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/assignments/submissions/1/grade",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"marks\": 45\n}" }
+          }
+        },
+        { "name": "Delete Assignment (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/assignments/3" } }
+      ]
+    },
+    {
+      "name": "Fees",
+      "item": [
+        { "name": "Get My Fees (Student)", "request": { "method": "GET", "url": "{{baseUrl}}/fees/my" } },
+        { "name": "Get All Fees (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/fees" } },
+        {
+          "name": "Create Fee (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/fees",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"feeType\": \"Exam Fee\",\n  \"amount\": 1500,\n  \"description\": \"Mid-semester examination fee\",\n  \"dueDate\": \"2026-09-01\"\n}" }
+          }
+        },
+        {
+          "name": "Pay Fee (Student)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/fees/1/pay",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentMethod\": \"UPI\"\n}" }
+          }
+        },
+        { "name": "Delete Fee (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/fees/1" } }
+      ]
+    },
+    {
+      "name": "Timetable",
+      "item": [
+        { "name": "Get My Timetable (Student)", "request": { "method": "GET", "url": "{{baseUrl}}/timetable/my" } },
+        { "name": "Get All Timetable (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/timetable" } },
+        {
+          "name": "Create Timetable Entry (Admin)",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/timetable",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": 1,\n  \"dayOfWeek\": \"FRIDAY\",\n  \"startTime\": \"14:00\",\n  \"endTime\": \"15:00\",\n  \"room\": \"A-201\",\n  \"department\": \"Computer Science\",\n  \"semester\": \"Sem 5\"\n}" }
+          }
+        },
+        {
+          "name": "Update Timetable Entry (Admin)",
+          "request": {
+            "method": "PUT", "url": "{{baseUrl}}/timetable/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"room\": \"B-302\",\n  \"startTime\": \"15:00\",\n  \"endTime\": \"16:00\"\n}" }
+          }
+        },
+        { "name": "Delete Timetable Entry (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/timetable/1" } }
+      ]
+    },
+    {
+      "name": "Monitoring",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "http://localhost:8080/actuator/health", "auth": { "type": "noauth" } } },
+        { "name": "Metrics", "request": { "method": "GET", "url": "http://localhost:8080/actuator/metrics", "auth": { "type": "noauth" } } },
+        { "name": "Prometheus Metrics", "request": { "method": "GET", "url": "http://localhost:8080/actuator/prometheus", "auth": { "type": "noauth" } } },
+        { "name": "App Info", "request": { "method": "GET", "url": "http://localhost:8080/actuator/info", "auth": { "type": "noauth" } } }
+      ]
+    }
+  ]
+}
